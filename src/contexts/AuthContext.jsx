@@ -22,18 +22,11 @@ const AuthProvider = ({ children }) => {
 
   const registerUser = async (name, email, password, photo) => {
     setLoading(true);
-    // Step 1: create the auth account in Firebase. If this throws, nothing else
-    // has happened yet, so it's safe to let the error bubble up as-is.
+   
     const result = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(result.user, { displayName: name, photoURL: photo });
 
-    // Step 2: mirror the user into our own database. This is best-effort — if the
-    // Express server happens to be down or unreachable at this exact moment, we do
-    // NOT want to leave the user stuck with a Firebase account that failed to
-    // register (which would make every future registration attempt fail with
-    // "email already in use"). onAuthStateChanged -> POST /auth/jwt below will
-    // auto-create the Mongo record as a 'tenant' on the very next auth state change
-    // anyway, so this call is a nice-to-have, not a hard requirement.
+    
     try {
       await axiosPublic.post('/auth/register', { name, email, password, photo });
     } catch (mirrorError) {

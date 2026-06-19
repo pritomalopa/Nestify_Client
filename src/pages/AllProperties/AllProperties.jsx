@@ -7,9 +7,7 @@ import Pagination from '../../components/Pagination';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { FaSearch } from 'react-icons/fa';
 
-// Fixed list matching the Property schema's propertyType enum on the server.
-// Kept static (not DB-driven) so the dropdown is never empty even before any
-// property has been approved yet.
+
 const PROPERTY_TYPES = ['Apartment', 'House', 'Villa', 'Studio', 'Cottage', 'Commercial'];
 
 const AllProperties = () => {
